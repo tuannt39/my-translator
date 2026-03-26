@@ -20,6 +20,7 @@ class App {
         this.isRunning = false;
         this.isStarting = false; // Guard against re-entry
         this.currentSource = 'system'; // 'system' | 'microphone' | 'both'
+        this.platformInfo = null;
         this.translationMode = 'soniox'; // 'soniox' | 'local'
         this.transcriptUI = null;
         this.appWindow = getCurrentWindow();
@@ -85,9 +86,11 @@ class App {
             // Check if we're on macOS Apple Silicon
             const arch = await invoke('get_platform_info');
             const info = JSON.parse(arch);
+            this.platformInfo = info;
             this.isAppleSilicon = (info.os === 'macos' && info.arch === 'aarch64');
         } catch {
             // Fallback: check via navigator
+            this.platformInfo = null;
             this.isAppleSilicon = navigator.platform === 'MacIntel' &&
                 navigator.userAgent.includes('Mac OS X');
         }

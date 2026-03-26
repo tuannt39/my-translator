@@ -4,7 +4,8 @@
   "version": "0.5.1",
   "type": "module",
   "scripts": {
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "tauri:linux": "node ./scripts/tauri-wrapper.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"

@@ -1,5 +1,8 @@
 pub mod microphone;
 
+#[cfg(target_os = "linux")]
+pub mod linux_system_audio;
+
 #[cfg(target_os = "macos")]
 pub mod system_audio;
 
@@ -7,6 +10,9 @@ pub mod system_audio;
 pub mod wasapi;
 
 // Re-export SystemAudioCapture from the correct platform module
+#[cfg(target_os = "linux")]
+pub use linux_system_audio::SystemAudioCapture;
+
 #[cfg(target_os = "macos")]
 pub use system_audio::SystemAudioCapture;
 
